@@ -11,10 +11,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: unzip -o DeathPanel.zip
-      - run: mvn -B package
-        working-directory: DeathPanel
+      - name: Find the project and build
+        run: |
+          ls -R
+          find . -name '*.zip' -exec unzip -o {} \;
+          pom=$(find . -name pom.xml -exec grep -l '<artifactId>death-panel</artifactId>' {} + | head -n1)
+          if [ -z "$pom" ]; then
+            echo "::error::DeathPanel files not found. Upload DeathPanel.zip to this repository."
+            exit 1
+          fi
+          cd "$(dirname "$pom")"
+          mvn -B package
       - uses: actions/upload-artifact@v4
         with:
           name: DeathPanel-jar
-          path: DeathPanel/target/DeathPanel.jar
+          path: '**/target/DeathPanel.jar'
