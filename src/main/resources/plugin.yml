@@ -1,0 +1,15 @@
+name: DeathPanel
+version: ${project.version}
+main: com.relique.deathpanel.DeathPanelPlugin
+api-version: "1.21"
+author: Relique
+description: Shows and restores InventoryRollbackPlus backups from a Discord panel.
+depend: [InventoryRollbackPlus]
+commands:
+  deathpanel:
+    description: Reload DeathPanel
+    usage: /deathpanel reload
+    permission: deathpanel.reload
+permissions:
+  deathpanel.reload:
+    default: op

@@ -1,0 +1,10 @@
+# Discord death panel. After editing run: /deathpanel reload
+enabled: true
+# Discord Developer Portal -> your application -> Bot -> Reset Token. KEEP THIS SECRET.
+bot-token: ""
+# Staff-only channel where deaths are posted (Developer Mode -> right click channel -> Copy ID).
+channel-id: ""
+# Optional: channel where every restore is logged. Blank = off.
+log-channel-id: ""
+# Only Discord members with the Administrator permission can use /backups and the panel buttons.
+# How many backups are kept, and where they are stored, is set in InventoryRollbackPlus's own config.
